@@ -1,0 +1,105 @@
+<!--Same crossword code as Decoder, needs:
+1. Dynamic builder to generate user chosen grid size.
+2. Numbering for squares
+3. Clue list
+-->
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>DIY Crossword</title>
+<style>
+    .frame {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        background-color: black;
+        height: 440px;
+        width: 440px;
+    }
+    
+    .frame input {
+        aspect-ratio: 1 / 1;
+        border: 1px solid black;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<h1>Fill out your Crossword!</h1>
+<p>Use ~ for blank spots</p>
+<div class="frame">
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+</div>
+<br>
+<button id="sbmt">Enter</button>
+<button id="clr" onclick="rst();">Reset</button>
+<br>
+<div id="rslt"></div>
+<!--<p>Your odds are...</p>-->
+<h2 id="res"></h2>
+<script>
+const btn = document.getElementById("sbmt");
+var rslt = document.getElementById("res");
+const aZ = new Map();
+let chilEl = document.querySelectorAll("input");
+
+chilEl.forEach(function(eL) {
+    eL.addEventListener("input", (t) => {
+        if (t.target.value == "~") {
+            t.target.style.backgroundColor = "black";
+        } else {
+            t.target.style.backgroundColor = "white";
+            //alert(t.target.value);
+
+        if (aZ.has(t.target.value)) {
+            var fS = aZ.get(t.target.value);
+            var lS = fS + 1;
+            
+            //aZ.delete(t.target.value);
+
+            aZ.set(t.target.value, lS);
+
+            //alert(aZ.get(t.target.value));
+            alert(`${t.target.value} has been entered ${aZ.get(t.target.value)} many times.`);
+        } else {
+            aZ.set(t.target.value, 1);
+
+            alert(`${t.target.value} has been entered ${aZ.get(t.target.value)} many times.`);
+        }
+        };
+    });
+});
+
+btn.addEventListener("click", function() {
+    for(const[key, value] of aZ) {
+        document.getElementById("res").innerHTML += `<p>${key}: ${value}</p>`;
+    };
+});
+
+function rst () {
+    window.location.reload();
+};
+
+//compare Map list to statistical likelihood of each letter and crazy math to spit out probability.
+</script>
+</body>
+</html>

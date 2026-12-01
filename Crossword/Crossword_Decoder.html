@@ -1,0 +1,491 @@
+<!--
+To-Do list:
+[-] 1. Gate function to compare results to list (order insensitive) and reroll on fail | Go to line 115 for print code
+[-] 2. Tracker variable that counts every failure
+[-] 3. Function to solve probability and display percentage
+[-] 4. Adjust weights to be more accurate | Go to line 137 for lookup table
+-->
+
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>Crossword Decoder</title>
+<style>
+    .frame {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        background-color: black;
+        height: 440px;
+        width: 440px;
+    }
+    
+    .frame input {
+        aspect-ratio: 1 / 1;
+        border: 1px solid black;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<h1 id="nTro">Fill out your Crossword!</h1>
+<p>Use ~ for blank spots</p>
+<div class="frame">
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+</div>
+<br>
+<button id="sbmt">Enter</button>
+<button id="clr" onclick="rst();">Reset</button>
+<br>
+<div id="rslt"></div>
+<!--<p>Your odds are...</p>-->
+<h2 id="res"></h2>
+<script>
+
+const btn = document.getElementById("sbmt");
+const rslt = document.getElementById("rslt");
+//const rS = document.getElementById("res");
+const aZ = new Map();
+var res = [];
+var U_ltR = [];
+var U_nmBr = [];
+let chilEl = document.querySelectorAll("input");
+var tTl = 0;
+
+chilEl.forEach(function(eL) {
+    eL.addEventListener("input", (t) => {
+        if (t.target.value == "~") {
+            t.target.style.backgroundColor = "black";
+        } else {
+            t.target.style.backgroundColor = "white";
+            //alert(t.target.value);
+
+        if (aZ.has(t.target.value)) {
+            var fS = aZ.get(t.target.value);
+            var lS = fS + 1;
+            
+            //aZ.delete(t.target.value);
+
+            aZ.set(t.target.value, lS);
+
+            //alert(aZ.get(t.target.value));
+            //alert(`${t.target.value} has been entered ${aZ.get(t.target.value)} many times.`);
+        } else {
+            aZ.set(t.target.value, 1);
+
+            //alert(`${t.target.value} has been entered ${aZ.get(t.target.value)} many times.`);
+        }
+        };
+    });
+});
+
+btn.addEventListener("click", function() {
+    for (const[key, value] of aZ) {
+        U_ltR.push(key);
+        U_nmBr.push(value);
+    };
+
+    for (i = 0; i < U_ltR.length; i++) {
+        document.getElementById("res").innerHTML += `<p>${U_ltR[i]}: ${U_nmBr[i]}</p>`;
+        
+        //console.log(aZ.has(U_ltR[i]));
+        //console.log(U_nmBr[i]);
+        //console.log(aZ.get(U_ltR[i]));
+    };
+
+    lrt();
+});
+
+function rst() {
+    //window.location.reload();
+    brk();
+};
+
+function brk() {
+    alert("Program killed");
+};
+
+//Functional weighted dice roller
+function lrt() {
+    var cycL = 0;
+    aZ.clear();
+
+    //Roll 18d26, store each Result in the Results array
+    for (var d = 1; d <= 18; d++) {
+        res.push(wR(roll));
+    };
+
+    //For each Result, add a paragraph element to div "rslt"
+    //for (d = 0; d < res.length; d++) {
+    //    document.getElementById("rslt").innerHTML += `<p>${res[d]}</p>`;
+    //};
+
+
+    //this should be the array, less before more in for loops
+    for (d = 0; d < res.length; d++) {
+        //for (const[key, value] of aZ) {
+        //    if (res[d] === key) {
+        //        cycL++;
+                //console.log(`Cycle: #${cycL} ${res[d]} === ${key}`);
+        //    };
+        //};
+        for (i = 0; i < U_ltR.length; i++) {
+            if (res[d] === U_ltR[i]) {
+                if (aZ.has(U_ltR[i])) {
+                    var fS = aZ.get(U_ltR[i]);
+                    var lS = fS++;
+                
+                    aZ.set(U_ltR[i], lS);
+                } else {
+                    aZ.set(U_ltR[i], 1);
+                };
+            //document.getElementById("res").innerHTML += `<p>${U_ltR[i]}: ${U_nmBr[i]}</p>`;
+            };
+
+        };
+    };
+
+    for (i = 0; i < U_ltR.length; i++) {
+        if (aZ.has(U_ltR[i]) && U_nmBr[i] === aZ.get(U_ltR[i])) {
+            cycL += 1;
+        } else {
+            console.log(`Map doesn't have ${U_ltR[i]}: ${aZ.has(U_ltR[i])} | ${U_nmBr[i]} != ${aZ.get(U_ltR[i])}`);
+        }
+    };
+
+    if (cycL === U_ltR.length) {
+        for (d = 0; d < res.length; d++) {
+            document.getElementById("rslt").innerHTML += `<p>${res[d]}</p>`;
+        };
+        alert("Match!");
+    } else {
+        tTl += 1;
+        switch (tTl) {
+            case 10:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 50:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 100:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 500:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 1000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 5000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 10000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 50000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 100000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 500000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+        };
+        console.log(`${cycL} != 18`);
+        cycL = 0;
+        lrt();
+    };
+};
+
+//Dice roll logic
+function wR(dice) {
+    //Adds weights for total
+    const tW = dice.reduce((sum,face) => sum + face.weight, 0);
+
+    //Pick a random number between 0 and weight total
+    let rndm = Math.random() * tW;
+
+    //Loop through lookup table and stop at corresponding weight
+    for (const face of dice) {
+        if (rndm < face.weight) {
+            return face.value;
+        };
+        rndm -= face.weight;
+    };
+};
+
+//Weight lookup table
+const roll = [
+    {value: "a", weight: 6},
+    {value: "b", weight: 0},
+    {value: "c", weight: 0},
+    {value: "d", weight: 0},
+    {value: "e", weight: 0},
+    {value: "f", weight: 0},
+    {value: "g", weight: 0},
+    {value: "h", weight: 0},
+    {value: "i", weight: 0},
+    {value: "j", weight: 1},
+    {value: "k", weight: 0},
+    {value: "l", weight: 0},
+    {value: "m", weight: 0},
+    {value: "n", weight: 0},
+    {value: "o", weight: 0},
+    {value: "p", weight: 0},
+    {value: "q", weight: 0},
+    {value: "r", weight: 0},
+    {value: "s", weight: 0},
+    {value: "t", weight: 0},
+    {value: "u", weight: 0},
+    {value: "v", weight: 0},
+    {value: "w", weight: 0},
+    {value: "x", weight: 0},
+    {value: "y", weight: 0},
+    {value: "z", weight: 6}
+];
+
+/*
+All possible letter combos: letters cannot repeat, order doesn't matter
+n = 26 | r = 18
+
+   n!
+--------
+r!(n-r)!
+
+Potentially easier idea:
+Generate a 1d26 dice roller where each face has a weight equivalent to its letter's
+Do simulation/math to see how rare that combo of faces are
+*/
+
+/*const btn = document.getElementById("sbmt");
+const rslt = document.getElementById("rslt");
+//const rS = document.getElementById("res");
+const O_aZ = new Map();
+const N_aZ = new Map();
+var res = [];
+var U_ltR = [];
+var U_nmBr = [];
+let chilEl = document.querySelectorAll("input");
+var tTl = 0;
+
+chilEl.forEach(function(eL) {
+    eL.addEventListener("input", (t) => {
+        if (t.target.value == "~") {
+            t.target.style.backgroundColor = "black";
+        } else {
+            t.target.style.backgroundColor = "white";
+            //alert(t.target.value);
+
+        if (O_aZ.has(t.target.value)) {
+            var fS = O_aZ.get(t.target.value);
+            var lS = fS + 1;
+            
+            //O_aZ.delete(t.target.value);
+
+            O_aZ.set(t.target.value, lS);
+
+            //alert(O_aZ.get(t.target.value));
+            //alert(`${t.target.value} has been entered ${O_aZ.get(t.target.value)} many times.`);
+        } else {
+            O_aZ.set(t.target.value, 1);
+
+            //alert(`${t.target.value} has been entered ${O_aZ.get(t.target.value)} many times.`);
+        }
+        };
+    });
+});
+
+btn.addEventListener("click", function() {
+    for (const[key, value] of O_aZ) {
+        //U_ltR.push(key);
+        //U_nmBr.push(value);
+
+        document.getElementById("res").innerHTML += `<p>${key}: ${value}</p>`;
+    };
+
+    /*for (i = 0; i < U_ltR.length; i++) {
+        document.getElementById("res").innerHTML += `<p>${U_ltR[i]}: ${U_nmBr[i]}</p>`;
+        
+        //console.log(O_aZ.has(U_ltR[i]));
+        //console.log(U_nmBr[i]);
+        //console.log(O_aZ.get(U_ltR[i]));
+    };
+
+    lrt();
+});
+
+function rst () {
+    window.location.reload();
+};
+
+//Functional weighted dice roller
+function lrt() {
+    var cycL = 0;
+    N_aZ.clear();
+
+    //Roll 18d26, store each Result in the Results array
+    for (var d = 1; d <= 18; d++) {
+        res.push(wR(roll));
+    };
+
+    //For each Result, add a paragraph element to div "rslt"
+    //for (d = 0; d < res.length; d++) {
+    //    document.getElementById("rslt").innerHTML += `<p>${res[d]}</p>`;
+    //};
+
+    for (d = 0; d < res.length; d++) {
+        //for (const[key, value] of O_aZ) {
+        //    if (res[d] === key) {
+        //        cycL++;
+                //console.log(`Cycle: #${cycL} ${res[d]} === ${key}`);
+        //    };
+        //};
+        //for (i = 0; i < U_ltR.length; i++) {
+            //if (res[d] === U_ltR[i]) {
+                if (N_aZ.has(res[d])) {
+                    var fS = N_aZ.get(res[d]);
+                    var lS = fS++;
+                
+                    N_aZ.set(res[d], lS);
+                } else {
+                    N_aZ.set(U_ltR, 1);
+                };
+            //document.getElementById("res").innerHTML += `<p>${U_ltR[i]}: ${U_nmBr[i]}</p>`;
+            };
+
+        };
+    };
+
+    for (i = 0; i < U_ltR.length; i++) {
+        if (O_aZ.has(U_ltR[i]) && U_nmBr[i] === O_aZ.get(U_ltR[i])) {
+            cycL++;
+        };
+    };
+
+    if (cycL === U_ltR.length) {
+        for (d = 0; d < res.length; d++) {
+            document.getElementById("rslt").innerHTML += `<p>${res[d]}</p>`;
+        };
+        alert("Match!");
+    } else {
+        tTl += 1;
+        switch (tTl) {
+            case 10:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 50:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 100:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 500:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 1000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 5000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 10000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 50000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 100000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+            case 500000:
+                console.log(`Failed roll: #${tTl}`);
+                break;
+        };
+        console.log(`${cycL} != 18`);
+        cycL = 0;
+        lrt();
+    };
+};
+
+//Dice roll logic
+function wR(dice) {
+    //Adds weights for total
+    const tW = dice.reduce((sum,face) => sum + face.weight, 0);
+
+    //Pick a random number between 0 and weight total
+    let rndm = Math.random() * tW;
+
+    //Loop through lookup table and stop at corresponding weight
+    for (const face of dice) {
+        if (rndm < face.weight) {
+            return face.value;
+        };
+        rndm -= face.weight;
+    };
+};
+
+//Weight lookup table
+const roll = [
+    {value: "a", weight: 6},
+    {value: "b", weight: 0},
+    {value: "c", weight: 0},
+    {value: "d", weight: 0},
+    {value: "e", weight: 0},
+    {value: "f", weight: 0},
+    {value: "g", weight: 0},
+    {value: "h", weight: 0},
+    {value: "i", weight: 0},
+    {value: "j", weight: 1},
+    {value: "k", weight: 0},
+    {value: "l", weight: 0},
+    {value: "m", weight: 0},
+    {value: "n", weight: 0},
+    {value: "o", weight: 0},
+    {value: "p", weight: 0},
+    {value: "q", weight: 0},
+    {value: "r", weight: 0},
+    {value: "s", weight: 0},
+    {value: "t", weight: 0},
+    {value: "u", weight: 0},
+    {value: "v", weight: 0},
+    {value: "w", weight: 0},
+    {value: "x", weight: 0},
+    {value: "y", weight: 0},
+    {value: "z", weight: 6}
+];
+
+/*
+All possible letter combos: letters cannot repeat, order doesn't matter
+n = 26 | r = 18
+
+   n!
+--------
+r!(n-r)!
+
+Potentially easier idea:
+Generate a 1d26 dice roller where each face has a weight equivalent to its letter's
+Do simulation/math to see how rare that combo of faces are
+*/
+</script>
+</body>
+</html>
