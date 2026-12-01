@@ -65,7 +65,7 @@ var rslt = document.getElementById("res");
 const aZ = new Map();
 let chilEl = document.querySelectorAll("input");
 
-var sZ = document.getElementById("blDr");
+var sZ = document.getElementById("blDr").value;
 
 function gen() {
 for (i = 1; i >= sZ; i++) {
@@ -73,7 +73,7 @@ for (i = 1; i >= sZ; i++) {
 };
 };
 
-chilEl.forEach(function(eL) {
+/*chilEl.forEach(function(eL) {
     eL.addEventListener("input", (t) => {
         if (t.target.value == "~") {
             t.target.style.backgroundColor = "black";
@@ -98,7 +98,7 @@ chilEl.forEach(function(eL) {
         }
         };
     });
-});
+});*/
 
 btn.addEventListener("click", function() {
     for(const[key, value] of aZ) {
