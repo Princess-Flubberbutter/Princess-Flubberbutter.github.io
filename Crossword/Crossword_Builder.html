@@ -26,8 +26,11 @@
 <body>
 <h1>Fill out your Crossword!</h1>
 <p>Use ~ for blank spots</p>
-<div class="frame">
-<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+<label for="bldr">How many squares?</label>
+<input id="blDr" name="bldr" type="number">
+<button onclick="gen();">Build!</button>
+<div class="frame" id="grd">
+<!--<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
 
 <input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
 
@@ -47,7 +50,7 @@
 
 <input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
 
-<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">
+<input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1"><input style="font-size:16px; text-transform:uppercase;" maxlength="1">-->
 </div>
 <br>
 <button id="sbmt">Enter</button>
@@ -61,6 +64,14 @@ const btn = document.getElementById("sbmt");
 var rslt = document.getElementById("res");
 const aZ = new Map();
 let chilEl = document.querySelectorAll("input");
+
+var sZ = document.getElementById("blDr");
+
+function gen() {
+for (i = 1; i >= sZ; i++) {
+    document.getElemenyById("grd").innerHTML += `<input style="font-size:16px; text-transform:uppercase;" maxlength="1">`;
+};
+};
 
 chilEl.forEach(function(eL) {
     eL.addEventListener("input", (t) => {
