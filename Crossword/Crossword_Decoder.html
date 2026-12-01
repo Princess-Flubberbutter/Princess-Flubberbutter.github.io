@@ -65,9 +65,12 @@ const btn = document.getElementById("sbmt");
 const rslt = document.getElementById("rslt");
 //const rS = document.getElementById("res");
 const aZ = new Map();
+var hlt = 0;
 var res = [];
 var U_ltR = [];
 var U_nmBr = [];
+var R_ltR = [];
+var R_nmBr = [];
 let chilEl = document.querySelectorAll("input");
 var tTl = 0;
 
@@ -99,6 +102,7 @@ chilEl.forEach(function(eL) {
 });
 
 btn.addEventListener("click", function() {
+    hlt = 0;
     for (const[key, value] of aZ) {
         U_ltR.push(key);
         U_nmBr.push(value);
@@ -117,16 +121,19 @@ btn.addEventListener("click", function() {
 
 function rst() {
     //window.location.reload();
-    brk();
+    //brk();
+    hlt = 1;
+    alert("Program killed!);
 };
 
-function brk() {
+/*function brk() {
+    hlt = 1;
     alert("Program killed");
-};
+};*/
 
 //Functional weighted dice roller
 function lrt() {
-    var cycL = 0;
+    var chK = 0;
     aZ.clear();
 
     //Roll 18d26, store each Result in the Results array
@@ -148,7 +155,18 @@ function lrt() {
                 //console.log(`Cycle: #${cycL} ${res[d]} === ${key}`);
         //    };
         //};
-        for (i = 0; i < U_ltR.length; i++) {
+
+        if (R_ltR.includes(res[d]) {
+            var lCt = R_ltR.findIndex(res[d]);
+            var lQnt = R_nmBr[lCt];
+
+            R_nmBr[lCt] = lQnt++;
+        } else {
+            R_ltR.push(res[d]);
+            R_nmBr.push(1);
+        };
+    };
+        /*for (i = 0; i < U_ltR.length; i++) {
             if (res[d] === U_ltR[i]) {
                 if (aZ.has(U_ltR[i])) {
                     var fS = aZ.get(U_ltR[i]);
@@ -162,17 +180,36 @@ function lrt() {
             };
 
         };
-    };
+    };*/
 
-    for (i = 0; i < U_ltR.length; i++) {
-        if (aZ.has(U_ltR[i]) && U_nmBr[i] === aZ.get(U_ltR[i])) {
+    /*for (i = 0; i < U_ltR.length; i++) {
+        if (U_ltR[i] === R_ltR[i] && U_nmBr[i] === R_nmBr[i]) {
             cycL += 1;
         } else {
             console.log(`Map doesn't have ${U_ltR[i]}: ${aZ.has(U_ltR[i])} | ${U_nmBr[i]} != ${aZ.get(U_ltR[i])}`);
         }
-    };
+    };*/
+for (i = 0; i < U_ltR.length; i++) {
+//Is this User letter in the Rolled letters?
+if (R_ltR.includes(U_ltR[i]) {
+    //Locate where it is in the Rolled letters
+    var R_lCt = R_ltR.findIndex(U_ltR[i]);
+    //Get the amount of that letter rolled
+    var R_lQnt = R_nmBr[R_lCt];
 
-    if (cycL === U_ltR.length) {
+    //Locate where it is in the User letters
+    //var U_lCt = U_ltR.findIndex(R_ltR[i]);
+    //Get the amount of that letter typed
+    //var U_lQnt = U_nmBr[U_lCt];
+    var U_lQnt = U_nmBr[i];
+    
+       if (R_lQnt === U_nmBr[i]) {
+           chK++;
+       };
+    };
+};
+    
+    if (chK === U_ltR.length) {
         for (d = 0; d < res.length; d++) {
             document.getElementById("rslt").innerHTML += `<p>${res[d]}</p>`;
         };
@@ -212,8 +249,10 @@ function lrt() {
                 break;
         };
         console.log(`${cycL} != 18`);
-        cycL = 0;
+        chK = 0;
+        if (hlt != 1) {
         lrt();
+        };
     };
 };
 
